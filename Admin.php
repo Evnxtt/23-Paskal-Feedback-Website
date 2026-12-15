@@ -1,11 +1,12 @@
 <?php
 session_start();
-if(!isset ($_SESSION['nama'])){
-	header ("location: index.php");
-	}else{
+if (!isset($_SESSION['nama'])) {
+  header("location: index.php");
+} else {
 ?>
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+  <!DOCTYPE html>
+  <html lang="en" dir="ltr">
+
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,7 @@ if(!isset ($_SESSION['nama'])){
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
     <link rel="shortcut icon" href="logo.png" type="image/x-icon">
   </head>
+
   <body>
 
     <header>
@@ -32,7 +34,7 @@ if(!isset ($_SESSION['nama'])){
     <section class="home">
       <div class="content active">
         <h1>23 Paskal<br><span>Shopping Center</span></h1>
-        <a href="#">Selamat Datang <?php echo $_SESSION['nama']?></a>
+        <a href="#">Selamat Datang <?php echo $_SESSION['nama'] ?></a>
       </div>
       <div class="media-icons">
         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -42,45 +44,46 @@ if(!isset ($_SESSION['nama'])){
     </section>
 
     <script type="text/javascript">
-    //Javacript for responsive navigation menu
-    const menuBtn = document.querySelector(".menu-btn");
-    const navigation = document.querySelector(".navigation");
+      //Javacript for responsive navigation menu
+      const menuBtn = document.querySelector(".menu-btn");
+      const navigation = document.querySelector(".navigation");
 
-    menuBtn.addEventListener("click", () => {
-      menuBtn.classList.toggle("active");
-      navigation.classList.toggle("active");
-    });
-
-    //Javacript for video slider navigation
-    const btns = document.querySelectorAll(".nav-btn");
-    const slides = document.querySelectorAll(".video-slide");
-    const contents = document.querySelectorAll(".content");
-
-    var sliderNav = function(manual){
-      btns.forEach((btn) => {
-        btn.classList.remove("active");
+      menuBtn.addEventListener("click", () => {
+        menuBtn.classList.toggle("active");
+        navigation.classList.toggle("active");
       });
 
-      slides.forEach((slide) => {
-        slide.classList.remove("active");
-      });
+      //Javacript for video slider navigation
+      const btns = document.querySelectorAll(".nav-btn");
+      const slides = document.querySelectorAll(".video-slide");
+      const contents = document.querySelectorAll(".content");
 
-      contents.forEach((content) => {
-        content.classList.remove("active");
-      });
+      var sliderNav = function(manual) {
+        btns.forEach((btn) => {
+          btn.classList.remove("active");
+        });
 
-      btns[manual].classList.add("active");
-      slides[manual].classList.add("active");
-      contents[manual].classList.add("active");
-    }
+        slides.forEach((slide) => {
+          slide.classList.remove("active");
+        });
 
-    btns.forEach((btn, i) => {
-      btn.addEventListener("click", () => {
-        sliderNav(i);
+        contents.forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        btns[manual].classList.add("active");
+        slides[manual].classList.add("active");
+        contents[manual].classList.add("active");
+      }
+
+      btns.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          sliderNav(i);
+        });
       });
-    });
     </script>
 
   </body>
-</html>
+
+  </html>
 <?php } ?>
